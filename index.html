@@ -16,9 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 
-<!-- PIXEL DO META (dataset 1487019502762415) · DESLIGADO de propósito.
-     Para ligar: tire os marcadores de comentário deste bloco (e o do clique no fim da página),
-     só depois do ok da Day e conforme 01-Base/Paginas/Tracking-PixelX.md.
+<!-- PIXEL DO META (dataset 1487019502762415, conta de anúncios da Day). Ligado em 2026-12-14. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -29,7 +27,6 @@ fbq('init', '1487019502762415');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1487019502762415&ev=PageView&noscript=1" alt=""></noscript>
--->
 
 <style>
 :root{
@@ -457,11 +454,10 @@ const CHECKOUT_NATAL = "#CHECKOUT-NATAL";
 document.querySelectorAll("[data-checkout]").forEach(function(a){ a.href = CHECKOUT; });
 document.querySelectorAll("[data-checkout-natal]").forEach(function(a){ a.href = CHECKOUT_NATAL; });
 
-/* Pixel: evento de início de compra no clique. Desligado junto com o pixel do topo.
+/* Pixel: evento de início de compra no clique. */
 document.querySelectorAll("[data-checkout],[data-checkout-natal]").forEach(function(a){
   a.addEventListener("click", function(){ if (window.fbq) fbq("track", "InitiateCheckout", {value: 9.90, currency: "BRL"}); });
 });
-*/
 
 /* Seções que surgem ao rolar e barra fixa no celular */
 (function(){
