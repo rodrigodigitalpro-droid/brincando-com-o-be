@@ -154,6 +154,7 @@ section{position:relative;padding:64px 0}
 .natal{margin-top:44px;display:grid;gap:18px;align-items:center;background:linear-gradient(135deg,#fff3f3,#fff);border:3px dashed #f3b4b4;border-radius:var(--raio);padding:24px;text-align:center}
 .natal img{width:180px;margin:0 auto;border-radius:16px;box-shadow:0 12px 26px rgba(0,0,0,.18)}
 .natal p{margin:0 0 14px;font-size:17px}
+.natal.maes{margin-top:22px;background:linear-gradient(135deg,#ffe8f2,#fff);border-color:#f7a8cb}
 
 /* ---------- Para quem é ---------- */
 .quem{background:linear-gradient(180deg,#fff,var(--lilas-c))}
@@ -379,6 +380,13 @@ footer strong{color:#fff}
         <p>Quer levar também o e-book <strong>Natal com Jesus</strong>? O Bê conta a história do primeiro Natal, com 12 missões para fazer em família. Na hora da compra, é só marcar a opção e levar junto por mais R$&nbsp;9,90.</p>
       </div>
     </div>
+    <div class="natal maes surge">
+      <img src="img/capa-dia-maes.webp" width="440" height="440" alt="Capa do Kit Dia das Mães do Bê" loading="lazy">
+      <div>
+        <p>Chegando o Dia das Mães? Conheça o <strong>Kit Dia das Mães do Bê</strong>: 19 páginas para imprimir, com oração pela mamãe, cartinha, vales de carinho, tags, medalha, plaquinha e figurinhas, nas versões da Lia, do Bê e do Davi. Vem com um roteiro de aula para a professora da igreja. Por R$&nbsp;9,90.</p>
+        <a class="cta-verde" data-checkout-maes href="#preco">Quero o Kit Dia das Mães</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -458,10 +466,13 @@ const CHECKOUT = "https://pay.hotmart.com/S108953471M?checkoutMode=10";
 const CHECKOUT_NATAL = "#CHECKOUT-NATAL";
 
 document.querySelectorAll("[data-checkout]").forEach(function(a){ a.href = CHECKOUT; });
+/* Link do checkout do Kit Dia das Mães (botão verde, produto 9271972). */
+const CHECKOUT_MAES = "https://pay.hotmart.com/X108979683N";
 document.querySelectorAll("[data-checkout-natal]").forEach(function(a){ a.href = CHECKOUT_NATAL; });
+document.querySelectorAll("[data-checkout-maes]").forEach(function(a){ a.href = CHECKOUT_MAES; });
 
 /* Pixel: evento de início de compra no clique. */
-document.querySelectorAll("[data-checkout],[data-checkout-natal]").forEach(function(a){
+document.querySelectorAll("[data-checkout],[data-checkout-natal],[data-checkout-maes]").forEach(function(a){
   a.addEventListener("click", function(){ if (window.fbq) fbq("track", "InitiateCheckout", {value: 9.90, currency: "BRL"}); });
 });
 
